@@ -17,7 +17,7 @@ public class Paciente
     public string ApellidoPaterno { get; set; } = null!;
 
     [Column("apellido_materno")]
-    public string ApellidoMaterno { get; set; } = null!;
+    public string? ApellidoMaterno { get; set; }
 
     [Column("tipo_doc_id")]
     public short TipoDocId { get; set; }
@@ -42,20 +42,6 @@ public class Paciente
 
     [Column("url_foto")]
     public string? UrlFoto { get; set; }
-
-    public bool Activo { get; set; }
-
-    [Column("fecha_creacion")]
-    public DateTimeOffset FechaCreacion { get; set; }
-
-    [Column("fecha_actualizacion")]
-    public DateTimeOffset FechaActualizacion { get; set; }
-
-    [Column("usuario_creacion")]
-    public string UsuarioCreacion { get; set; } = null!;
-
-    [Column("usuario_actualizacion")]
-    public string UsuarioActualizacion { get; set; } = null!;
 
     [ForeignKey(nameof(TipoDocId))]
     public TipoDocumento? TipoDocumento { get; set; }

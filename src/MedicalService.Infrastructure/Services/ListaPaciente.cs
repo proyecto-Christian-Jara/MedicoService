@@ -14,11 +14,10 @@ public class ListaPaciente : IPacienteRepositorio
     {
         _context = context;
     }
-    public async Task<IReadOnlyList<PacienteListadoItem>> ListarAsync(string? buscar, int limit, CancellationToken ct = default)
+    public async Task<IReadOnlyList<PacienteListadoItem>> ListarAsync(string? buscar="", int limit=20, CancellationToken ct = default)
     {
         var q = _context.Pacientes
-            .AsNoTracking()
-            .Where(p => p.Activo); // si quieres solo activos
+            .AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(buscar))
         {

@@ -1,5 +1,8 @@
-﻿namespace MedicalService.Domain.Entidades;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
+namespace MedicalService.Domain.Entidades;
+
+[Table("tipos_Documento")]
 public class TipoDocumento
 {
     public short Id { get; set; }

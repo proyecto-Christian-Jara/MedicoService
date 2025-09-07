@@ -1,5 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+using MedicalService.Application.Repositorios;
 using MedicalService.Infrastructure.Persistence;
+using MedicalService.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace MedicalService
@@ -20,6 +22,13 @@ namespace MedicalService
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+            // Repositorio
+            builder.Services.AddScoped<IPacienteRepositorio, ListaPaciente>();
+
+            // MVC + Swagger
+            builder.Services.AddControllers();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
 
@@ -27,6 +36,9 @@ namespace MedicalService
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
+
             }
 
             app.UseHttpsRedirection();
