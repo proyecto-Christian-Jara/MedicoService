@@ -1,0 +1,56 @@
+# === Visual Studio / .NET ===
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compilación / artefactos
+**/bin/
+**/obj/
+**/out/
+**/Debug/
+**/Release/
+**/x64/
+**/x86/
+
+# Publicación local (puede contener secretos)
+**/Properties/PublishProfiles/*.pubxml
+**/Properties/PublishProfiles/*.pubxml.user
+**/Properties/launchSettings.json.user
+
+# Logs y pruebas
+logs/
+**/logs/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+
+# Paquetes / empaquetado
+packages/
+*.nupkg
+*.snupkg
+
+# IDEs y herramientas
+.vscode/
+.idea/
+_ReSharper*/
+*.DotSettings.user
+*.sln.DotSettings.user
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Docker (artefactos de VS)
+**/obj/Docker/
+
+# Config locales / secretos (ajusta a tu convención)
+**/.env
+**/appsettings.*.local.json
+**/appsettings.*.secrets.json
+
+# (Opcional) si usas LibMan para front: restaurable
+**/wwwroot/lib/
